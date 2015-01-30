@@ -15,6 +15,7 @@ Having documentation in the main repo makes it easier to discuss and accept upda
 
  * [Azure](https://github.com/chanezon/azure-linux/blob/master/coreos/weave/README.md)
  * [Puppet](https://github.com/hesco/hesco-weave)
+ * [Mesos and Marathon](http://sttts.github.io/docker/weave/mesos/2015/01/22/weave.html)
  * [Multicast](https://github.com/cazcade/weave-multicast-test)
  * [Scalaris](https://github.com/abronan/scalaris-weave) and explanatory [blog post](http://www.abronan.com/using-weave-to-create-a-docker-container-network/)
  * [Riak](http://www.slideshare.net/DuncanJohnstonWatt/2014-10-clocker-the-docker-cloud-maker)
