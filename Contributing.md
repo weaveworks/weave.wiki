@@ -16,12 +16,5 @@
 * Keep pull requests small so core developers can review them quickly.
 * Keep each pull request focused on a specific topic.  If you have two things to change, create two pull requests. This helps reviewers to understand the meat of your contribution.
 
-### Workflow for third-party code contributions
-* In Github, fork `https://github.com/zettio/weave` to your own account
-* Get the package using "go get": `go get github.com/zettio/weave`
-* Move to where the package was cloned: `cd $GOPATH/src/github.com/zettio/weave/`
-* Add a git remote pointing to your own fork: `git remote add downstream git@github.com:<your_account>/gowsdl.git`
-* Create a branch for making your changes, then commit them.
-* Push changes to downstream repository, this is your own fork: `git push <mybranch> downstream`
-* In Github, from your fork, create the Pull Request and send it upstream.
-* You are done.
+### Workflow
+See [WorkingOnWeave](WorkingOnWeave)
