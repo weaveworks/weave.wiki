@@ -22,7 +22,7 @@ Having documentation in the main repo makes it easier to discuss and accept upda
  * [Cassandra](http://weaveblog.com/2014/10/08/i-just-created-a-cassandra-cluster-that-spans-3-different-network-domains-by-using-2-simple-shell-commands-how-cool-is-that/)
  * [Virtual Machines](https://github.com/davedoesdev/fold)
  * [Clocker orchestration](http://www.cloudsoftcorp.com/blog/2014/10/clocker-update-adding-sdn-support-weave-new-goodies/)
- * [CoreOS](http://weaveblog.com/2014/10/28/running-a-weave-network-on-coreos/)
+ * [CoreOS](http://weaveblog.com/2014/10/28/running-a-weave-network-on-coreos/) and [CoreOS cluster](https://github.com/stlalpha/coreos-vagrant-gonkulator/blob/master/README.md)
  * [Kubernetes](http://weaveblog.com/2014/11/11/weave-for-kubernetes/)
  * [Crate](http://weaveblog.com/2015/01/07/crate-with-docker-weave/)
  * [Elasticsearch](http://weaveblog.com/2015/01/20/elasticsearch-and-weave/)
