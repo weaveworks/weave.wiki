@@ -6,8 +6,11 @@
 
 ## Issues
 * Before reporting an issue make sure you search first if anybody has already reported a similar issue and whether or not it has been fixed.
-* Make sure your issue report sufficiently details the problem.
-* Include step-by-step instructions to reproduce the issue.
+* Make sure your issue report sufficiently details the problem:
+ * If you set up weave in some way other than that described by our [main instructions](https://github.com/zettio/weave#installation), please mention that.
+ * Include step-by-step instructions to reproduce the issue.
+ * State the OS platform you are using, i.e. `uname -a`
+ * `iptables` rules and firewalls can have a great impact on any Linux network; please note whether you have set up any rules and/or are running a firewall on your machine(s).
 * If you want to tackle any open issue, make sure you let people know you are working on it.
 
 ### Pull Requests
