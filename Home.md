@@ -29,6 +29,7 @@ Having documentation in the main repo makes it easier to discuss and accept upda
  * [Elasticsearch](http://weaveblog.com/2015/01/20/elasticsearch-and-weave/)
  * [Apache Spark](https://www.youtube.com/watch?v=BSY9rnK9QBs)
  * [Nginx and Amazon Web Services](https://github.com/fintanr/weave-gs/blob/master/aws-nginx-ubuntu-simple/README.md)
+ * [PanOptix HotRod](https://github.com/panoptix-za/HotRod)
 
 
 #### What our users say about Weave
