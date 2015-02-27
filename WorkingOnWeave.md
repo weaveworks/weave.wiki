@@ -29,6 +29,8 @@ $ git fetch upstream master
 $ git rebase upstream/master
 ```
 
+Also, run _all_ the smoke-tests in the `weave/test` directory.
+
 This invariant should hold:
  * you can always fast-forward your master to upstream/master
 
