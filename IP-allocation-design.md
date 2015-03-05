@@ -11,6 +11,8 @@ Each node has two interfaces: a command interface which the container infrastruc
 (e.g. the Weave script, a Docker plugin) uses to request IP addresses, and a messaging
 interface which it uses to exchange information with other nodes on the network.
 
+![Schematic of IP allocation in operation](https://docs.google.com/drawings/d/1-EUIRKYxwfKTpBJ7v_LMcdvSpodIMSz4lT3wgEfWKl4/pub?w=701&h=310)
+
 The key problems to solve are:
 - How do nodes get hold of IP addresses when they start up or are
   running out of IPs?
