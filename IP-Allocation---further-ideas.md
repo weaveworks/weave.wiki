@@ -106,3 +106,22 @@ clashes. This has one other advantage: claiming an IP would no longer
 require synchronous interactions with other nodes, delays due to
 waiting for map updates, etc.
 
+## node failure
+
+### Can we do better?...
+It would be nice if we were able to identify a single node to perform
+this failure marking, so we don't needlessly perform the same cleanup
+operation on multiple nodes. Various options for identifying a single
+node:
+
+1. node with the lowest id overall - this is rather unbalanced
+2. node with the "next lowest" id compared to dead node - this can
+   still be rather unbalanced, especially if ids have the time-stamp as
+   the MSB.
+
+Here's another idea... when marking a node as dead, we move its
+reservations into another part of the CRDT, which collects
+reservations from all dead nodes. Alive nodes can then remove
+reservations from that data structure for which they are the heir. It
+*should* be possible to construct a convergent data structure for
+this.
