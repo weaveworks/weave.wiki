@@ -1,9 +1,15 @@
+See the [requirements](https://github.com/zettio/weave/wiki/IP-allocation-requirements).
+
 Basic idea: We divide the IP address space between all nodes, and
 adjust that division dynamically in order to ensure a supply of IPs to
 every nodes. This allows nodes to allocate and free individual IPs
 locally in a very efficient manner, generally without synchronous
 interaction with other nodes. It also provides some inherent partition
 tolerance.
+
+Each node has two interfaces: a command interface which the container infrastructure
+(e.g. the Weave script, a Docker plugin) uses to request IP addresses, and a messaging
+interface which it uses to exchange information with other nodes on the network.
 
 The key problems to solve are:
 - How do nodes get hold of IP addresses when they start up or are
@@ -48,53 +54,32 @@ the topology is below a certain threshold.
 
 ## reservations
 
-There are several suitable representations for reservations.
+The allocator works within a single subnet, for example 10.0.0.0/8. This
+is specified to every peer at start-up, and must be consistent between peers.
 
-One quite simple and straightforward scheme is to think of the IP
+We think of this IP
 space as a ring, with reservations representing segments of the ring
 labelled by the node holding the reservation. Reservations that are
 adjacent in the ring and have the same label can be merged. Gaps in
 the ring represent leaked IP addresses; we can think of the gaps as
 representing "lost reservations".
 
-For a possibly more compact representation, which also happens to
-neatly align with sub-nets and CIDR notation, think of the IP space as
-a binary tree, with reservations being represented as leaves labelled
-by the node holding the reservation for all IPs below it. Unlabelled
-leaves then represent lost IP addresses.  Non-leaf nodes get the label
-of the left-most labelled leaf of their children. The heir of a lost
-reservation is the node identified by the label on the sibling of the
-unlabelled leaf corresponding to the lost reservation.
-
 ## heirs
 
-We require that every IP address has a unique heir. Formally,
-
-    Forall x,y,z in U. heir(x,z) & heir(y,z) -> x=y
-
-where `U` is the universal set of all IP addresses we are dealing
-with, aka 'IP space', and `heir(x,y)` reads as "`x` is the heir of
-`y`".
-
-Furthermore, we require that the heir relationship bridges any
-possible division of the IP space:
-
-    X+Y=U & X#Y=0 & X=/=0 & Y=/=0 -> Exists x in X, y in Y. heir(x,y)
-
-where `+` is set union and `#` is set intersection.
-
-(This does require the IP space to contain at least two addresses. It
-also ensures that an IP cannot be its own heir).
-
+We require that every IP address has a unique "heir", in order to avoid
+ambiguity and races when cleaning up after node or network failure.
 For the simple reservation representation of segments on a ring, we
-can define the heir to be the predecessor. This satisfies the above
-criteria; the proof is left as an exercise to the reader.
+define the heir to be the predecessor.
 
-We can extend the heir relationship from individual IP addresses to
-reservations, by defining it as the predecessor relationship on ring
-segments.
+To illustrate, in the space 10.0.0.0/8, the heir of a segment beginning 
+with address 10.5.1.32 is the segment ending with address 10.5.1.31.
+Since it is a ring the arithmetic wraps around: the heir of a segment beginning 
+with address 10.0.0.0 is the segment ending with address 10.255.255.255.
 
 ## CRDT and gossipping
+
+The CRDT contains, for each node, a set of reservations and a boolean
+"has some free IPs" flag.
 
 The CRDT is implemented with help of a vector clock of all map
 entries. When a node updates its own map entry, the clock for its
@@ -112,93 +97,68 @@ The CRDT does not need to be consistent, e.g. it is ok for it contain
 multiple entries containing the same reservations. Consequently we can
 gossip individual entries rather than the entire map.
 
-*TODO* figure out exactly what should be gossipped when; we need to
-ensure that all entries get propagated everywhere eventually, with a
-propagation delay of no worse than log(number-of-nodes) and a per-node
-message rates and volumes being no worse than log(number-of-nodes).
+Each node sends out a gossip broadcast when it gains or loses a reservation,
+and when its state of 'has free space' changes.
 
-## initialisation
+## Initialisation
 
-Nodes are given an IP range when starting up. We assume that each node
-is given the same range, i.e. the range from which all nodes are meant
+Nodes are given an IP range when starting up. Each node
+must be given the same range, i.e. the range from which all nodes are meant
 to make their reservations. The range is part of the CRDT, in addition
 to the reservation map.
 
-*TODO* deal with nodes being given different ranges and multiple ranges;
-the effect should be that all ranges specified anywhere are used for
-reservations everywhere.
-
-We need to deal with concurrent start-up. We do this by electing a
-leader - the node with the lowest id - that claims the entire range
+We deal with concurrent start-up through a process of leader election. 
+In essence, the node with the lowest id claims the entire range
 for itself.
 
 When a node starts up, it initialises the CRDT map to contain just an
-empty entry for itself. It then waits for map updates. If it receives
-an update containing entries for other nodes that *do* claim to have
+empty entry for itself. It then waits for map updates and/or commands.
+Until a node receives a command to allocate or claim an IP address, it
+does not care what else is going on, but it does need to keep track of it.
+
+When a node first receives such a command, it consults its map. If it
+sees any other nodes that *do* claim to have
 some reservations, then it proceeds with normal allocation
-[see below]. Otherwise, if, after a while [1], no such update has been
+[see below]. Otherwise, if no such update has been
 received (i.e. we've either received no update or only updates with
-all node entries being empty [2]), and the node is the node with the
-lowest id, then the node claims the entire IP range for itself,
+all node entries being empty), then the node starts a leader election.
+If this node has the lowest id, then the node claims the entire IP range for itself,
 setting its map entry to reservation(s) covering the entire range.
 
-[1] This time can be quite short; it needs to be just long enough for
-any alive nodes to gossip their state. Unless we want to cater for
-situations where a partition has occurred and all nodes on our side
-were subsequently stopped, or we are trying to add a new node to a
-network of existing nodes which is presently unreachable. We could
-conceivably have two start-up modes for nodes; one which permits the
-above range grabbing, and another where we simply wait for a non-empty
-map. This mode selection could happen based on whether any IP ranges
-were specified on start-up. However, one issue here is that weave
-backs off connection re-establishment quite aggressively, so a node
-that starts up and cannot establish any outbound connections due to
-firewalls, may have to wait a very long time for inbound connections
-to occur. *TODO* work this out.
-
-[2] Ordinarily nodes will always hold some reservations, i.e. once a
-node has managed to get hold of some reservations it is never going to
-transfer them all entirely. Therefore the situation of all node
-entries being empty only arises on formation of a new network.
+If it sees that another node has the lowest ID, it sends a message to that
+node proposing that it be leader.  A node receiving such a message proceeds as 
+above: only if it sees no other nodes with reservations and it sees itself as the 
+node with the lowest ID does it take charge. 
 
 Note that the chosen leader can be a node other than the one with the
-lowest id. This happens in the event a node with a lower id starts up
+overall lowest id. This happens in the event a node with a lower id starts up
 just as another node has made the decision to become leader. That is
 ok; the new node wouldn't itself claim to be leader until some time
 has passed, enough time to receive an update from the leader and thus
 preempt that.
 
 Failures:
+- two nodes that haven't communicated with each other yet can each decide to be leader
+  -> todo?
 - prospective leader dies before sending map
   -> detect node failure (see below)
 - repeated appearance and sudden death (after sending map) of nodes
   with lower ids - perhaps make the MSB of the id a time-stamp? Then
   the max delay is bounded by the clock difference.
 
-*TODO* We probably want to allow for a "node recovery mode", where a
+We have a "node recovery mode", where a
 node rejoins the network after the IP allocator (and/or perhaps other
-parts of the weave infrastructure) has been restarted. A node could
-learn what IPs are locally allocated by inspecting the local
-containers, and then learn from the received map what its previous
-reservations were.
+parts of the weave infrastructure) has been restarted.
+The container infrastructure (e.g. the weave script) tells it
+what IPs are locally allocated by inspecting the local
+containers, and it learns from the received map what its previous
+reservations were, and reclaims them.
 
 ## reservation
 
 When a node wants more IPs it contacts another node, asking it for a
-donation of reservations. The criteria for selecting that node are:
-- proximity
-- number of available IPs
-- mergeability of donations with our existing reservations, so that we
-  can reduce fragmentation
-
-*TODO* figure out what selection criteria we should use. This also has
-an impact on what additional data about nodes we need to include in
-the CRDT, and the update frequency of that.
-
-For now, we select the node which a) has some free IPs, and b) has the
-maximum number of reservations which can be merged with ours.[1] This
-requires the addition of just a boolean "has some free IPs" flag to
-the CRDT.
+donation of reservations. We select the node which a) has some free IPs, and b) has the
+maximum number of reservations which can be merged with ours.[1] 
 
 [1] There is an assumption here that the ability of a node to donate
 mergeable reservations is reasonably correlated with what reservations
@@ -220,8 +180,8 @@ original requestee will now show as having no free IPs). Otherwise the
 requester updates its map entry to add the donated reservations,
 merged with existing reservations if possible.
 
-When the map indicates no free IPs, we wait for a map update that
-indicates a change of conditions.
+When the map indicates no free IPs, the command to allocate an IP is
+failed back to the requestor.
 
 Failures:
 - request delayed
@@ -238,15 +198,6 @@ subsequent response is ignored. -> we've leaked some IPs. See below.
 - requester node unreachable
 --> we've leaked some IPs. See below.
 
-*TODO* handle case where we run out of "next best nodes". Probably we
-should just sleep and try again, essentially waiting for either better
-luck next time (i.e. less message loss/delay), some node recovery /
-partition-healing, or a map update.
-
-*TODO* might it be worth considering proactive donation, perhaps based
-on gossiped "time until I run out of IPs based on current allocation
-rate"?
-
 ## claiming a specific IP
 
 In some scenarios, such as recovery, a node may want to claim specific
@@ -260,7 +211,7 @@ IPs. For every such IP, one of the following is the case:
 For (3), the node waits until the IP has been reclaimed, after which
 we are in (1) and (2).
 
-For (1), there is nothing we need to do.
+For (1), all we need to do is mark the IP as allocated.
 
 For (2), we talk to the other node in a protocol similar to
 reservation. The request contains all the IPs we want to claim. The
@@ -275,16 +226,8 @@ we run out of nodes to talk to, i.e. we are left with some IPs we want
 to claim that are not contained in any reservation. See (3)
 above. Rinse, repeat.
 
-*TODO* what if it the IP is already *allocated*? In the protocol, the
-node we are asking could tell us that. The question is what we do
-about it. We could use the same process as for dealing with
-"reservations reclaimed too early" below. Which begs the questions
-whether instead of all the protocol above, the node should simply
-assert that it holds reservations for the IPs it wants to claim, and
-then we let the "reservations reclaimed too early" logic sort out any
-clashes. This has one other advantage: claiming an IP would no longer
-require synchronous interactions with other nodes, delays due to
-waiting for map updates, etc.
+If the IP is already *allocated* by another node, then the command is
+failed back to the requestor.
 
 ## node shutdown
 
