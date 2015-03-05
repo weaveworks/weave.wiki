@@ -111,7 +111,7 @@ to the reservation map.
 
 We deal with concurrent start-up through a process of leader election. 
 In essence, the node with the lowest id claims the entire range
-for itself.
+for itself, and then other nodes can begin to request sub-spaces from it.
 
 When a node starts up, it initialises the CRDT map to contain just an
 empty entry for itself. It then waits for map updates and/or commands.
@@ -141,12 +141,13 @@ preempt that.
 
 Failures:
 - two nodes that haven't communicated with each other yet can each decide to be leader
-  -> todo?
+  -> this is a fundamental problem: if you don't know about someone else then you cannot
+     make allowances for them.  The resulting situation is effectively a network 
+     partition, and can be resolved in the same way when the nodes do make contact.
+     To mitigate this issue, nodes could start allocating IPs at a random point to minimise 
+     the chance that both allocate the same IP before they get to merge their maps.
 - prospective leader dies before sending map
   -> detect node failure (see below)
-- repeated appearance and sudden death (after sending map) of nodes
-  with lower ids - perhaps make the MSB of the id a time-stamp? Then
-  the max delay is bounded by the clock difference.
 
 We have a "node recovery mode", where a
 node rejoins the network after the IP allocator (and/or perhaps other
