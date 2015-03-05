@@ -1,3 +1,5 @@
+This page contains ideas and observations that were originally part of the [design](https://github.com/zettio/weave/wiki/IP-allocation-design), but were moved here to make it easier to read.
+
 ## reservations
 
 There are other suitable representations for reservations.
@@ -106,7 +108,17 @@ clashes. This has one other advantage: claiming an IP would no longer
 require synchronous interactions with other nodes, delays due to
 waiting for map updates, etc.
 
+## reclaiming leaked IPs
+
+*TODO* Can we end up in a situation where a reservation moves rapidly
+between nodes, with none of corresponding map updates ever making it
+to the node which is the potential heir of that reservation?  It would
+result in the reservation being reclaimed in error. Surely unlikely,
+but can we quantify this somehow?
+
 ## node failure
+
+*TODO* We may want some way of garbage collecting tombstones.
 
 ### Can we do better?...
 It would be nice if we were able to identify a single node to perform
