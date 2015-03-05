@@ -74,6 +74,11 @@ node has managed to get hold of some reservations it is never going to
 transfer them all entirely. Therefore the situation of all node
 entries being empty only arises on formation of a new network.
 
+Failures:
+- repeated appearance and sudden death (after sending map) of nodes
+  with lower ids - perhaps make the MSB of the id a time-stamp? Then
+  the max delay is bounded by the clock difference.
+
 ## reservation
 
 The criteria for selecting a node to ask for reservations can include:
