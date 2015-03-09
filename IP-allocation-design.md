@@ -64,6 +64,14 @@ The commands supported by the allocator are:
 - Claim: request a specific IP address for a container (e.g. because it is already using that address)
 - Free: return an IP address that is currently allocated
 
+# Testable Properties
+
+The following properties should always hold, and should be testable:
+
+1. No conflict in IP address assignment, i.e., at any given instant of time there should not be two or more containers with the same IP address.
+2. No lock-ups or long delays responding to commands.
+3. It should always be possible to allocate all IPs within the range given to peers.
+
 ## reservations
 
 The allocator works within a single subnet, for example 10.0.0.0/8. This
