@@ -19,9 +19,11 @@ The key problems to solve are:
 - How do we avoid leaks of addresses due to nodes dying and other
   failures?
 
-Our approach is founded on the following ideas:
+Our approach is founded on the following terms and ideas:
 
-1. Reservations. Instead of dealing with individual IP addresses, we
+1. Allocations. We use the word 'allocation' to refer to a specific
+   IP address being assigned, e.g. so it can be given to a container.
+1. Reservations. Most of the time, instead of dealing with individual IP addresses, we
    operate on them in groups, so called "reservations". These have a
    more space efficient representation than random collections of IPs,
    and include a notion of "merging" - certain reservations can be
