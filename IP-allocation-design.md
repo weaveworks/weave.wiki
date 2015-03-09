@@ -97,7 +97,7 @@ of the reservations held by other nodes, no two nodes will
 simultaneously think that they hold a reservation containing the same
 IP.
 
-The CRDT does not need to be consistent, e.g. it is ok for it contain
+The CRDT does not need to be consistent, e.g. it is ok for it to contain
 multiple entries containing the same reservations. Consequently we can
 gossip individual entries rather than the entire map.
 
