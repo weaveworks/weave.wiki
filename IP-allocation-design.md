@@ -56,6 +56,14 @@ Our approach is founded on the following terms and ideas:
 [1] In practice this can only be guaranteed when the rate of change in
 the topology is below a certain threshold.
 
+## Commands
+
+The commands supported by the allocator are:
+
+- Allocate: request any one IP address for a container
+- Claim: request a specific IP address for a container (e.g. because it is already using that address)
+- Free: return an IP address that is currently allocated
+
 ## reservations
 
 The allocator works within a single subnet, for example 10.0.0.0/8. This
@@ -106,9 +114,8 @@ and when its state of 'has free space' changes.
 
 ## Initialisation
 
-Nodes are given an IP range when starting up. Each node
-must be given the same range, i.e. the range from which all nodes are meant
-to make their reservations. The range is part of the CRDT, in addition
+Nodes are given the IP range from which all allocations are made when starting up.
+Each node must be given the same range. The range is part of the CRDT, in addition
 to the reservation map.
 
 We deal with concurrent start-up through a process of leader election. 
