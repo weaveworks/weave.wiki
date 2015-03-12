@@ -30,7 +30,7 @@ Having documentation in the main repo makes it easier to discuss and accept upda
  * [Apache Spark](https://www.youtube.com/watch?v=BSY9rnK9QBs)
  * [Nginx and Amazon Web Services](https://github.com/fintanr/weave-gs/blob/master/aws-nginx-ubuntu-simple/README.md)
  * [PanOptix HotRod](https://github.com/panoptix-za/HotRod)
-
+ * [Ubuntu](https://insights.ubuntu.com/2015/03/09/weave/)
 
 #### What our users say about Weave
 
