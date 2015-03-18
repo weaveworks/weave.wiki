@@ -1,5 +1,14 @@
 This page contains ideas and observations that were originally part of the [design](https://github.com/zettio/weave/wiki/IP-allocation-design), but were moved here to make it easier to read.
 
+## CAP
+
+We have to choose amongst:
+ - Consistency - no two containers are given the same IP
+ - Availability - we can always ask for an IP
+ - Partition-tolerant - we can carry on allocating and releasing when some nodes cannot communicate
+
+We take Consistency and Partition-tolerance as paramount, so we weaken Availability to the extent that we will refuse to allocate an IP when we cannot reach the peer that reserved it, even though that peer may not have allocated it.
+
 ## reservations
 
 There are other suitable representations for reservations.
