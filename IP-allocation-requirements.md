@@ -22,3 +22,5 @@ Non-functionals:
 - Scalability: The protocol should avoid significant performance degradation as the size of the network increases.
 - Robustness - need to recover from crash of the process managing IP addresses
 - Balancing - one host should not run out of addresses if there are free addresses available somewhere else in the network
+- "Normal" sizing expected to be up to hundreds of containers per host, and up to 100 hosts in a network. 
+- Start/stop rate of containers on one host expected to be up to 10/sec
