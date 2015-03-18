@@ -15,7 +15,7 @@ Users should be able to:
 Operations on a given host:
 * Main mode of use will be to request IP addresses for new containers before they are running, i.e. we need to operate in a different way to that envisaged for DHCP-like protocols that are used by nodes already on the network
 * Should also be able to claim a specific IP address, for backwards-compatibility with existing `weave run` command syntax
-* Finally, given container name and IP, remove allocation
+* Finally, given container name and IP, the system should be able to remove allocation.  This should be done automatically when containers go away.
 
 These operations should be integrate into existing system such that the user does not need to explicitly invoke them.
 
@@ -23,7 +23,7 @@ These operations should be integrate into existing system such that the user doe
 
 "The system" refers to a collection of hosts working together to issue IP addresses.
 
-1. There should be no conflict in IP address assignment, i.e., at any given instant of time there should not be two or more containers with the same IP address in the system.  The corollary of this is the system should guarantee never to issue an IP address to a new container if that IP is in use elsewhere in the system.
+1. Consistency - There should be no conflict in IP address assignment, i.e., at any given instant of time there should not be two or more containers with the same IP address in the system.  The corollary of this is the system should guarantee never to issue an IP address to a new container if that IP is in use elsewhere in the system.
 2. In the absence of network partition or host failure, the system should be able to issue IP address allocations if there are free addresses elsewhere in the system.  
 3. That being said, under partitions and failures, and the system should attempt continue to operate where possible, without breaching requirement 1. The protocol should also be able to handle network partitioning and merging - a single system should be able to be split into two or more parts that are unable to communicate across the partition, then recover when communication is restored.  Note during said partition requirement 1 must be held.
 4. An IP address is assigned only for the duration the container stays in the network. When the container exits or departs the network, its IP address should become available for assignment to other containers. 
@@ -36,7 +36,8 @@ These operations should be integrate into existing system such that the user doe
 #### Non-requirements
 
 - We do not require the system to be able to take two independently-running Weave networks that have existing IP addresses allocated, and merge the reservations so as to work as one bigger network.
-- Automatically removing failed nodes and their associated allocations.  
+- Automatically removing failed nodes and their associated allocations. 
+  - This is included as it is impossible to differentiate transient failures from hosts being completely removed; therefore, it is to possible to automatically remove failed hosts and still satisfy the consistency guarantees.
 
 #### Future requirements
 
