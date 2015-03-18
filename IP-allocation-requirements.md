@@ -13,11 +13,11 @@ Users should be able to:
 * Remove nodes from the system (explicitly?)
 
 Operations on a given host:
-* Given a container name, allocate fresh IP to the container
-* Given a container name and IP, allocate to container if not in use elsewhere in the system
-* Given container name and IP, remove allocation
 * Main mode of use will be to request IP addresses for new containers before they are running, i.e. we need to operate in a different way to that envisaged for DHCP-like protocols that are used by nodes already on the network
 * Should also be able to claim a specific IP address, for backwards-compatibility with existing `weave run` command syntax
+* Finally, given container name and IP, remove allocation
+
+These operations should be integrate into existing system such that the user does not need to explicitly invoke them.
 
 #### Non-functional requirements
 
