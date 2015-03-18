@@ -10,7 +10,7 @@ The user should be able to fire up the system and add containers without any sta
 Users should be able to:
 * Run the ipam system on a single node
 * Incrementally add new nodes to the system
-* Remove nodes from the system (explicitly?)
+* Remove nodes from the system
 
 Operations on a given host:
 * Main mode of use will be to request IP addresses for new containers before they are running, i.e. we need to operate in a different way to that envisaged for DHCP-like protocols that are used by nodes already on the network
@@ -36,6 +36,7 @@ These operations should be integrate into existing system such that the user doe
 #### Non-requirements
 
 - We do not require the system to be able to take two independently-running Weave networks that have existing IP addresses allocated, and merge the reservations so as to work as one bigger network.
+- Automatically removing failed nodes and their associated allocations.  
 
 #### Future requirements
 
