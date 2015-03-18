@@ -23,10 +23,10 @@ Operations on a given host:
 
 "The system" refers to a collection of hosts working together to issue IP addresses.
 
-1. There should be no conflict in IP address assignment, i.e., at any given instant of time there should not be two or more containers with the same IP address in the system.  The corollary of this is the system should guarantee never to issue an ip address to a new container if that IP is in use elsewhere in the system.
-2. In the absence of network partition or host failure, the system should be able to issue IP address allocations if there are free addresses elsewhere in the system.  That being said, under partitions and failures, and the system should attempt continue to operate where possible, without breaching requirement 1.
-3. An IP address is assigned only for the duration the container stays in the network. When the container exits or departs the network, its IP address should become available for assignment to other containers. 
-4. The protocol should handle network partitioning and merging - a single Weave network can be split into two or more parts that are unable to communicate across the partition, then recover when communication is restored.  Not during said partition requirement 1 must be held.
+1. There should be no conflict in IP address assignment, i.e., at any given instant of time there should not be two or more containers with the same IP address in the system.  The corollary of this is the system should guarantee never to issue an IP address to a new container if that IP is in use elsewhere in the system.
+2. In the absence of network partition or host failure, the system should be able to issue IP address allocations if there are free addresses elsewhere in the system.  
+3. That being said, under partitions and failures, and the system should attempt continue to operate where possible, without breaching requirement 1. The protocol should also be able to handle network partitioning and merging - a single system should be able to be split into two or more parts that are unable to communicate across the partition, then recover when communication is restored.  Note during said partition requirement 1 must be held.
+4. An IP address is assigned only for the duration the container stays in the network. When the container exits or departs the network, its IP address should become available for assignment to other containers. 
 4. Robustness - These requirements must hole true across restarts of the system.  The system need to be able to recover from crash of the process managing IP addresses without invalidating these requirements.
 5. Scalability: The protocol should avoid significant performance degradation as the size of the network increases. 
   - "Normal" sizing expected to be up to hundreds of containers per host, and up to 100 hosts in a network. Should be able to install and run on a single host. 
