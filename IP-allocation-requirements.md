@@ -5,7 +5,7 @@ The user should be able to fire up the system and add containers without any sta
     $ weave launch --dns --ips 10.1.0.1/16
     $ docker run -h shell.weave.local ubuntu /bin/bash
 
-Other details:
+####Other details:
 
 1. There should be no conflict in IP address assignment, i.e., at any given instant of time there should not be two or more containers with the same IP address.
 2. One host should not run out of addresses if there are free addresses available somewhere else in the network (in the absence of network partition or host failure)
@@ -19,10 +19,12 @@ One from @yaronr in [issue #22](https://github.com/zettio/weave/issues/22):
 - "The ability to lease IPs, CIDR ranges, and maybe even Strings with regex (server names?) and reclaim them"
 - "The specifications of this service also reflect on multi-tenancy capabilities, since I could envision multiple customers each with a different CIDR range, and these CIDR ranges are also an asset that needs proper administration"
 
-Non-functionals:
-- No centralised control
+####Non-functionals:
 - Scalability: The protocol should avoid significant performance degradation as the size of the network increases.
 - Robustness - need to recover from crash of the process managing IP addresses
 - "Normal" sizing expected to be up to hundreds of containers per host, and up to 100 hosts in a network. Should be able to install and run on a single host. 
 - Start/stop rate of containers on one host expected to be up to 10/sec
 - Time to request an IP address should be less than 10ms in 95% of cases
+
+#### Non-requirements:
+- We do not require the system to be able to take two independently-running Weave networks that have existing IP addresses allocated, and merge the reservations so as to work as one bigger network.
