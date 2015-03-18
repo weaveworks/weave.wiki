@@ -70,6 +70,9 @@ The following properties should always hold, and should be testable:
 
 1. No conflict in IP address assignment, i.e., at any given instant of time there should not be two or more containers with the same IP address.
 2. No lock-ups or long delays responding to commands.
+
+In the absence of network partition or node failure, the following should hold:
+
 3. It should always be possible to allocate all IPs within the range given to peers.
 
 ## reservations
