@@ -34,8 +34,8 @@ Our approach is founded on the following terms and ideas:
    reclaim it in the event it leaked.
 3. CRDT. All reservations in the system are recorded in a map from
    node ids to reservations. This map is a CRDT. Nodes only ever
-   update their own entries (though they may *delete* other
-   entries). This makes the data structure inherently
+   update their own entries (except under failure conditions - 
+   see 'Node Failure' later).  This makes the data structure inherently
    convergent. Moreover, the algorithms which operate on the map can
    tolerate inconsistencies between entries.
 4. Gossipping. Updates to the CRDT are communicated between nodes
@@ -336,7 +336,8 @@ dead must be long enough to span likely partitioning periods.
 Once a node has been marked as dead, its reservations are effectively
 leaked and can be reclaimed as explained above.
 
-NB Bad things will happen if a node rejoins with the same id after it
+NB Network partition is indistinguishable from node failure. 
+Bad things will happen if a node rejoins with the same id after it
 has been declared dead. A partition rejoin is one scenario where that
 can happen. We can detect that at least - the node will be receiving a
 map update with a tombstone for itself.
