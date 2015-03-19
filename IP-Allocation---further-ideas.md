@@ -151,3 +151,52 @@ reservations from all dead nodes. Alive nodes can then remove
 reservations from that data structure for which they are the heir. It
 *should* be possible to construct a convergent data structure for
 this.
+
+# (Tom's) Problems / enhancements with current design:
+
+- automatically removing failed nodes will lead to issue the same IP addresses twice on either side of a split brain
+  - make removal of failed hosts a manual, user-initiated operation
+
+- not persisting anything will lead to issuing the same IPs on either side of a split brain, if one side reboots
+  - persist the CRDT to disk
+
+- the entropy of the crdt only increases with time (merging is not always possible) and therefore there exists workloads which could cause it to degrade into gossiping reservations for size 1.
+  - adding a minimum reservations size does not help; minimum reservation size of n means worst case utilisation could be 1/n and maximum number of hosts would be N/n
+
+- when we have high concurrency, the gossiped state might be old, and therefore we might say we cannot allocate space when there is some free somewhere (says its moving around the cluster).  Use 50 clients and 50 allocators in big test tickle.
+  - when an allocator asks another allocator for space, if the result it negative, it could include the version of the gossiped state.  The original allocator could use this information to detect that it has a stale CRDT and repeat until this is not the case.
+
+## Alternative design:
+
+### The ring
+- The ring is an append-only CRDT made up of a sorted mapping for token -> (host, state, version)
+- each entry needs a version; entries are only updated by the owning version, version is incremented with every update (to state, for instance)
+  - this maked the CRDT always mergable
+- a token is a uint32 (not an ip address, could be 64 if needed)
+- state is one of {joining, active, leaving}
+  - we could also gossip number of free IPs to help with lending
+- this crdt is gossiped in the usual way
+- host owns space on ring define by ranges from its tokens to next {active, leaving} token
+- pick N random tokens on startup; negotiate with current owners of ranges to subdivide them.  If subdividing range with IPs past the division, they become lent IPs (see later)
+- the ring/crdt does not change in normal operation, only on host addition or removal.  This fixes any fragmentation problem.
+- There is a single ring shared by all allocators.
+- removal of entries from this crdt are via tombstones (which can eventually time out, order weeks.)
+
+### The allocator
+- allocator maps IP ranges onto ring (entries on the ring are not IPs)
+- you can allocate freely to containers on your machine from ranges you own; this data does not need to be persisted (assumed to have the same failure domain)
+
+### Lending and borrowing
+- if you run out of ips in locally owned ranges, you ask another host to lend you a single ip each time
+- list of IPs lent to other hosts need to be persisted locally; list of IPs borrowed from hosts needs to also be persisted
+- on explict host removal (a tombstone in the crdt), you can remove IPs lent to said host
+- locally, if you detect a containers has gone away and it has a borrowed IP, you must inform the other host it can be freed.  This action must be persisted locally until it is successful.
+- This add explict support for claims
+
+### Open questions
+- What to do if you have IPs borrowed from dead host that has been tombstoned?
+  - we could only allow host removal if all (other) hosts are reachable
+    - this wouldn't work when there are >1 failed hosts
+    - would need to be able to remove multiple hosts are once
+  - when removing hosts, need to transfer lent ips to host that will gain new range
+- Could all the lending / borrowing be simplified with a garbage collection scheme?
