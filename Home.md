@@ -44,4 +44,5 @@ We are asking people if they would like to document their use of Weave on our [b
 
 - [IP allocation requirements](IP-allocation-requirements)
 - [IP allocation design](IP-allocation-design)
+- [IP Allocation - further-ideas](IP-Allocation---further-ideas)
 - [ConnectionMaker requirements](ConnectionMaker_requirements)
