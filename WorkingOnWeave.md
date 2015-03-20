@@ -34,6 +34,8 @@ Also, run _all_ the smoke-tests in the `weave/test` directory.
 This invariant should hold:
  * you can always fast-forward your master to upstream/master
 
+Finally, please make sure you `gofmt` your code before submission. See [this blog article](http://blog.golang.org/go-fmt-your-code) for information on invoking `gofmt` from your IDE or editor of choice, or as a preventative pre-commit hook.
+
 #### Co-operating on feature branches
 
 If co-operating on a feature branch, try to minimise the possibility of 3-way merges by only pushing when you can fast-forward. In essence, this means a similar workflow to the above: fast-forward onto the remote, do work, fetch and rebase if necessary, push.
