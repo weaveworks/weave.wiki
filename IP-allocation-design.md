@@ -99,6 +99,32 @@ with address 10.5.1.32 is the segment ending with address 10.5.1.31.
 Since it is a ring the arithmetic wraps around: the heir of a segment beginning 
 with address 10.0.0.0 is the segment ending with address 10.255.255.255.
 
+## heirs
+
+This is the mathematical basis of the Heir concept:
+
+We require that every IP address has a unique heir. Formally,
+
+    Forall x,y,z in U. heir(x,z) & heir(y,z) -> x=y
+
+where `U` is the universal set of all IP addresses we are dealing
+with, aka 'IP space', and `heir(x,y)` reads as "`x` is the heir of
+`y`".
+
+Furthermore, we require that the heir relationship bridges any
+possible division of the IP space:
+
+    X+Y=U & X#Y=0 & X=/=0 & Y=/=0 -> Exists x in X, y in Y. heir(x,y)
+
+where `+` is set union and `#` is set intersection.
+
+(This does require the IP space to contain at least two addresses. It
+also ensures that an IP cannot be its own heir).
+
+We can extend the heir relationship from individual IP addresses to
+reservations, by defining it as the predecessor relationship on ring
+segments.
+
 ## CRDT and gossipping
 
 The CRDT contains, for each node, a set of reservations and a boolean
