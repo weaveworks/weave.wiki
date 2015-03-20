@@ -152,7 +152,7 @@ reservations from that data structure for which they are the heir. It
 *should* be possible to construct a convergent data structure for
 this.
 
-# (Tom's) Problems / enhancements with current design:
+# (Tom's) Problems / enhancements with design A:
 
 - automatically removing failed nodes will lead to issue the same IP addresses twice on either side of a split brain
   - make removal of failed hosts a manual, user-initiated operation
@@ -166,7 +166,50 @@ this.
 - when we have high concurrency, the gossiped state might be old, and therefore we might say we cannot allocate space when there is some free somewhere (says its moving around the cluster).  Use 50 clients and 50 allocators in big test tickle.
   - when an allocator asks another allocator for space, if the result it negative, it could include the version of the gossiped state.  The original allocator could use this information to detect that it has a stale CRDT and repeat until this is not the case.
 
-## Alternative design:
+## Alternative design B:
+
+### The ring
+- The ring is an append-only CRDT made up of a sorted mapping for token -> host
+- A token is an ip address.
+- A host owns space on ring define by ranges from its token(s) to next token(s); at the end of the space this operation wraps.
+- A token can only be inserted by the host owning the range it is inserted into
+
+- Once a mapping form token -> host is gossiped, it cannot be changed
+  - this makes the CRDT always mergable
+- This CRDT is gossiped in the usual way
+
+- Removal of entries from this crdt are via tombstones (which can eventually time out, order weeks)
+- Tombstones are only inserted by an administrative action
+
+### Extension for exchanging tokens
+
+- We want to enable hosts to give their tokens to other hosts, to reduce fragmentation (NB this doesn't solve the fragmentation issue)
+- We extend the CRDT to be a map from token -> {host, version}
+- Entries in the map can only be  updated by the owning host, and when this is done the version is incremented
+  - this maintains the always mergable property
+
+### The allocator
+
+- Allocator maps IP ranges onto ring (entries on the ring are not IPs)
+- The allocator can allocate freely to containers on your machine from ranges you own; this data does not need to be persisted (assumed to have the same failure domain)
+- If the allocator runs out of space (all owned ranges are full), it can ask other hosts for space
+  - heuristics can be to ask for space from hosts with the largest range; or from hosts with empty ranges
+  - we could extend the gossip to include how full a range is
+  - we will continue to ask for space until we receive some.
+- When hosts are asked for space, there are 4 scenarios:
+  1. We have an empty range; we can change the host associated with the token at the beginning of the range, increment the version and gossip that
+  2. We have a range which can be subdivided by a single token, forming a free range.  We insert said token mapping to the host requesting space and gossip that.
+  3. We have a 'hole' in the middle of a range; an empty range can be created by inserting two tokens, on at the beginning of the hole mapping to the host requesting the space, and one at the end of the hole mapping to us.
+  4. We have no space.
+
+- NB in this scheme there are only 2 messages hosts can exchange: 
+  1. This is the state of the ring (the gossip)
+  2. Can I haz space plz?
+
+- To support claims we extend message (2) to optionally include an IP address.
+- An optimisation is to include a message in response to message (2) when we are full.
+
+## Alternative design C:
 
 ### The ring
 - The ring is an append-only CRDT made up of a sorted mapping for token -> (host, state, version)
