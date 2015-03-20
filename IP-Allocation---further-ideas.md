@@ -179,7 +179,7 @@ this.
 - The map is always gossiped it its entirely
 - Removal of entries from this map are via tombstones
   - This implies map is from token -> {host, tombstone timestamp}
-  - Tombstones can be removed after a very long timeout (order weeks)
+  - Tombstones can be removed after a very long timeout (order weeks).  Partitions must not last longer than said timeout.
   - Tombstones are only inserted by an administrative action
   - For the purpose of ranges, tombstones are ignored - ie ranges extend past tombstones.  This prevents ranges from leaking.
   - If a node know it is leaving and never coming back (as the same node), it can insert its own tombstones.
@@ -192,7 +192,7 @@ this.
 - Entries in the map can only be  updated by the owning host, and when this is done the version is incremented
   - we always pick the record with the highest version
   - this maintains the always mergable property
-  - this also works correctly in the presence of tombstones
+  - this also works correctly in the presence of tombstones (the host replacing a tombstone must increment the version, just as if it was changing the host)
 
 ### The allocator
 
