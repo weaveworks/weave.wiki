@@ -206,8 +206,8 @@ this.
   1. This is the state of the ring (the gossip)
   2. Can I haz space plz?
 
-- To support claims we extend message (2) to optionally include an IP address.
-  - This extension requires a message in response to message (2) when it cannot be satisfied.
+- To support claims we extend message (ii) to optionally include an IP address.
+  - This extension requires a message in response to message (ii) when it cannot be satisfied.
 
 ## Alternative design C:
 
