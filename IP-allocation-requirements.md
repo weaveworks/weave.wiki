@@ -33,6 +33,38 @@ These operations should be integrate into existing system such that the user doe
   - Start/stop rate of containers on one host expected to be up to 10/sec
   - Time to request an IP address should be less than 10ms in 95% of cases
 
+Dimensions to consider:
+
+1. total node count
+   - low (< 10)
+   - medium (20-100)
+   - high (>100)
+2. total IP count average per node
+   - low (<10)
+   - medium (20-100)
+   - high (>100)
+3. distribution of IPs between nodes
+   - even
+   - uneven and static
+   - uneven and dynamic
+4. churn of IPs
+   - low
+   - high
+5. utilisation of IP space
+   - low (<20%)
+   - medium (20-80%)
+   - high (>80%)
+6. node count
+   - largely static
+   - gradual increase and decrease
+   - spikey
+7. node churn
+   - low
+   - high
+8. node failure rate
+   - low
+   - high 
+
 #### Non-requirements
 
 - We do not require the system to be able to take two independently-running Weave networks that have existing IP addresses allocated, and merge the reservations so as to work as one bigger network.
