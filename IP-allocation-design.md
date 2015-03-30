@@ -22,7 +22,8 @@ interface which it uses to exchange information with other nodes on the network.
 3. Subnet. All addresses for one instance of the allocator come from a
    single subnet, e.g. 10.0.0.0/8.
 4. CRDT. All reservations in the system are recorded in a map from
-   reservation to node ID.  This map is a CRDT. Nodes only ever make
+   reservation start address to node ID.  This map is a CRDT, referred to as 'the ring'.
+   Nodes only ever make
    changes to reservations that they own (except under administrator
    command - see later). This makes the data structure inherently
    convergent.
@@ -45,10 +46,11 @@ The commands supported by the allocator are:
 ### The ring
 - The ring is a CRDT made up of a mapping for token -> {host, version, tombstone flag}
 - Host identifier must be unique and survive across restarts.
-- A token is an IP address.
+- A token is an IP address, indicating the start of a reservation.
 - The mapping is sorted by token
-- A host owns space on ring defined by ranges from its token(s) to
-  next token(s); at the end of the subnet this operation wraps.
+- A reservation is defined as the range from one token to
+  next non-tombstone token; at the end of the subnet this operation can wrap.
+- A host owns the reservations indicated by the tokens it owns.
 - A token can only be inserted by the host owning the range it is inserted into
 - Entries in the map can only be updated by the owning host, and when
   this is done the version is incremented
@@ -64,7 +66,7 @@ The commands supported by the allocator are:
   - For the purpose of ranges, tombstones are ignored - ie ranges
     extend past tombstones.
   - Tombstones are only inserted by an administrative action (see below)
-  - If a node know it is leaving and never coming back (as the same
+  - If a node knows it is leaving and never coming back (as the same
     node), it can insert its own tombstones.
 
 ### The allocator
@@ -76,7 +78,7 @@ The commands supported by the allocator are:
     owned by each host (this requires that the ring gossip includes
     amount of free space)
   - if the target host decides to give up space, it unicasts a message back to the asker with the newly-updated ring.
-  - we will continue to ask for space until we receive some
+  - we will continue to ask for space until we receive some via the gossip mechanism, or our copy of the ring tells us all nodes are full.
 - When hosts are asked for space, there are 4 scenarios:
   1. We have an empty range; we can change the host associated with
   the token at the beginning of the range, increment the version and
