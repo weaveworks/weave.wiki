@@ -76,4 +76,4 @@ Dimensions to consider:
 - Subnet configuration: Administrator should be able to set up multiple subnets for isolation and join containers to specific subnets. 
 - From @yaronr in [issue #22](https://github.com/zettio/weave/issues/22): "The ability to lease IPs, CIDR ranges, and maybe even Strings with regex (server names?) and reclaim them"
 - From @yaronr in [issue #22](https://github.com/zettio/weave/issues/22): "The specifications of this service also reflect on multi-tenancy capabilities, since I could envision multiple customers each with a different CIDR range, and these CIDR ranges are also an asset that needs proper administration"
-
+ - Ability to specify static addresses for some containers, which can also communicate with IPAM-allocated containers (i.e. they are on the same subnet).
