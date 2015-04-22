@@ -1,5 +1,18 @@
 This page contains ideas and observations that were originally part of the [design](https://github.com/zettio/weave/wiki/IP-allocation-design), but were moved here to make it easier to read.
 
+# TODO
+
+After we get through code review:
+- introduce mechanisms from reducing ring size 
+  - automatically tombstone any consecutive ring entries, to merge a series of small ranges
+  - periodically release any empty ranges you might own
+- Potentially make claim work for ranges you don't own
+- Remove the free list on space, or at least remove any guarantees about it being 'sequential'
+- Make a better master election algorithm
+- Subnets
+
+# OLD
+
 ## CAP
 
 We have to choose amongst:
@@ -22,13 +35,6 @@ of the left-most labelled leaf of their children. The heir of a lost
 reservation is the node identified by the label on the sibling of the
 unlabelled leaf corresponding to the lost reservation.
 
-
-## CRDT and gossipping
-
-*TODO* figure out exactly what should be gossipped when; we need to
-ensure that all entries get propagated everywhere eventually, with a
-propagation delay of no worse than log(number-of-nodes) and a per-node
-message rates and volumes being no worse than log(number-of-nodes).
 
 
 ## initialisation
