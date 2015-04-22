@@ -15,10 +15,24 @@ After we get through code review:
   - automatically tombstone any consecutive ring entries, to merge a series of small ranges
   - periodically release any empty ranges you might own
 - Potentially make claim work for ranges you don't own
-- Remove the free list on space, or at least remove any guarantees about it being 'sequential'
+- Remove the free list on space
+  - Consider a bit set etc
+  - Perhaps remove any guarantees about it being 'sequential'
+  - Need something that works better for large spaces
+  - The operation to Split() one space into two, to give space to another Peer, is conceptually simple but the implementation is fiddly to maintain the various lists and limits within MutableSpace. Perhaps a different free-list implementation would make this easier?
 - Make a better master election algorithm
-- Subnets
+  - It needs to have the same answer on either side of a partition
+  - To lessen the chance of simultaneous election of two leaders at start-up, peers could wait for a bit to see if more peers arrive before running an election. Also, we could look at the command-line parameters supplied to Weave, and wait longer in the case that we have been asked to connect to someone specific.
+- Multiple Subnets support
+  - Currently there is no fall-back range if you don't specify one on the command-line; it would be better to pick from a set of possibilities (checking the range is currently unused before we start using it).
+  - How to use IPAM for WeaveDNS? It needs its own special subnet.
 - Consider using IPAM for reverse DNS lookups?
+- We get a bit of noise in the weave logs from containers going down, now that the weave script is calling ethtool and curl via containers.
+- Interrogate Docker to check container exists and is alive at the point we assign an IP
+- It would be good to move PeerName out of package router into a more central package so both ipam and router can depend on it.
+- There is no specific logic to time-out requests such as "give me some space": the logic will be re-run and the request re-sent next time something else happens (e.g. it receives another request, or some
+periodic gossip). This means we may send out requests more frequently than required, but this is innoccuous and it keeps things simple. It is possible for nothing to happen, e.g. if everyone else has
+disconnected. We could have a timer to re-consider things.
 
 # OLD
 
