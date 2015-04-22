@@ -36,6 +36,7 @@ Having documentation in the main repo makes it easier to discuss and accept upda
 
  - [David Lauzon, ÉTS](http://www.slideshare.net/davidonlaptop/bdm32-adam-cloud-part-2-43514904/55)
  - [Stefan Schimanskim](http://de.slideshare.net/sttts/docker-clusternetworking/14)
+ - [Johann Romefort](https://speakerdeck.com/romefort/microservices-with-docker-and-weave)
 
 #### Other Use Cases ...
 
