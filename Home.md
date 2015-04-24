@@ -25,6 +25,8 @@ Having documentation in the main repo makes it easier to discuss and accept upda
  * [Clocker orchestration](http://www.cloudsoftcorp.com/blog/2014/10/clocker-update-adding-sdn-support-weave-new-goodies/)
  * [CoreOS](http://weaveblog.com/2014/10/28/running-a-weave-network-on-coreos/) and [CoreOS cluster](https://github.com/stlalpha/coreos-vagrant-gonkulator/blob/master/README.md)
  * [Kubernetes](http://weaveblog.com/2014/11/11/weave-for-kubernetes/)
+ * [Kubernetes and Flocker](https://clusterhq.com/blog/data-migration-kubernetes-flocker/)
+ * [Docker Machine](http://weaveblog.com/2015/04/22/using-docker-machine-with-weave-0-10/)
  * [Crate](http://weaveblog.com/2015/01/07/crate-with-docker-weave/)
  * [Elasticsearch](http://weaveblog.com/2015/01/20/elasticsearch-and-weave/)
  * [Apache Spark](https://www.youtube.com/watch?v=BSY9rnK9QBs)
