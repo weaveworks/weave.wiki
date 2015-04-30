@@ -4,7 +4,7 @@ From the user's POV, the key requirement is the ability to join containers to a 
 
 The user should be able to fire up the system and add containers without any static configuration, i.e. it should ideally be as simple as:
 
-    $ weave launch --dns --ips 10.1.0.1/16
+    $ weave launch --dns --iprange 10.1.0.1/16
     $ docker run -h shell.weave.local ubuntu /bin/bash
 
 Users should be able to:
@@ -15,9 +15,9 @@ Users should be able to:
 Operations on a given host:
 * Main mode of use will be to request IP addresses for new containers before they are running, i.e. we need to operate in a different way to that envisaged for DHCP-like protocols that are used by nodes already on the network
 * Should also be able to claim a specific IP address, for backwards-compatibility with existing `weave run` command syntax
-* Finally, given container name and IP, the system should be able to remove allocation.  This should be done automatically when containers go away.
+* Finally, given a container name, the system should be able to remove its allocation.  This should be done automatically when containers go away.
 
-These operations should be integrate into existing system such that the user does not need to explicitly invoke them.
+These operations should be integrated into the existing Weave Network product such that the user does not need to explicitly invoke them.
 
 #### Non-functional requirements
 
@@ -27,7 +27,7 @@ These operations should be integrate into existing system such that the user doe
 2. In the absence of network partition or host failure, the system should be able to issue IP address allocations if there are free addresses elsewhere in the system.  
 3. That being said, under partitions and failures, and the system should attempt continue to operate where possible, without breaching requirement 1. The protocol should also be able to handle network partitioning and merging - a single system should be able to be split into two or more parts that are unable to communicate across the partition, then recover when communication is restored.  Note during said partition requirement 1 must be held.
 4. An IP address is assigned only for the duration the container stays in the network. When the container exits or departs the network, its IP address should become available for assignment to other containers. 
-4. Robustness - These requirements must hole true across restarts of the system.  The system need to be able to recover from crash of the process managing IP addresses without invalidating these requirements.
+4. Robustness - These requirements must hold true across restarts of the system.  The system needs to be able to recover from a crash of the process managing IP addresses without invalidating these requirements.
 5. Scalability: The protocol should avoid significant performance degradation as the size of the network increases. 
   - "Normal" sizing expected to be up to hundreds of containers per host, and up to 100 hosts in a network. Should be able to install and run on a single host. 
   - Start/stop rate of containers on one host expected to be up to 10/sec
