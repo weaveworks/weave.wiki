@@ -90,6 +90,10 @@ Now you can see the site on http://localhost:4000/ by running
 
 You can leave it running, it will watch for file changes and rebuild.
 
+### Updating docs for the latest release
+
+Most user a pointed at the document for `latest_release` tag, which sometimes requires cosmetic changes. The CI script will pick up such changes from a special branch `latest_release_doc_updates`, you just need to commit or cherry-pick and push those changes manually.
+
 ## Releases
 
 The script `./bin/release` is used for releasing the weave distributables. This amounts to pushing new images to DockerHub, and creating a GitHub release and uploading the script to it. The release script looks for the most recent tag matching `v*` to see what it should build.
