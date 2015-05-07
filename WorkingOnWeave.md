@@ -42,18 +42,33 @@ If co-operating on a feature branch, try to minimise the possibility of 3-way me
 
 ## Working on docs
 
-You will need a local `gh-pages` branch (due to the way the script is written); run the following *once*:
+Docs are built automatically in CI (Travis at the time of writing) and published in CDN (Google at the time of writing).
 
-```sh
-git fetch upstream gh-pages
-git branch --track gh-pages upstream/gh-pages
+You can configure Jekyll on your development machine (see below), but you can also just push it to a branch in the upstream tree.
+
+Markdown pages live in the subdirectory `site/` and CI build and publishes the docs on branch and tag pushes. Potentially you should be able to find docs for every revision that appeared in upstream.
+
+### URL scheme
+
+For each commits in any branch on upstream fork a documentation URL would look like:
+
+```
+http://docs.weave.works/weave/<branch>/<commit>/[index.html]
 ```
 
-Thereafter, use the scripts `./bin/merge-into-gh-pages` and `./bin/publish-gh-pages` after merging a pull request; don't do anything "manually" in the gh-pages branch.
+There will also be a pointer to latest commit:
+```
+http://docs.weave.works/weave/<branch>/[index.html]
+```
 
-The github pages site lives in the subdirectory `site/`, and you can update documentation there. It won't appear on the site, however, until changes have been merged into gh-pages and pushed to the main repo. Since these steps need to be done with quite specific options and arguments, there is a script for each: `./bin/merge-into-gh-pages` and `./bin/publish-gh-pages` respectively.
+For each tag there will be a shorter URL like:
+```
+http://docs.weave.works/weave/<tag>/[index.html]
+```
 
-The merge into gh-pages should happen when a PR is merged, though it is only strictly necessary if files in site/ have changed. In principle this could be done automatically, but we're doing it manually for now.
+
+The place to find latest development documentation is:
+[`docs.weave.works/weave/master`](http://docs.weave.works/weave/master/index.html)
 
 ### Looking at doc changes locally
 
@@ -63,21 +78,17 @@ https://help.github.com/articles/using-jekyll-with-pages/#installing-jekyll
 This amounts to:
 
     site$ gem install bundler
-    site$ cat >> Gemfile
-    source 'https://rubygems.org'
-    gem 'github-pages'
-    ^D
     site$ bundle install
 
-It may fail on compiling "redcarpet"; if so, you probably need the `ruby-dev` package (`ruby-devel` on Fedora).
+It may fail on compiling `redcarpet`; if so, you probably need the `ruby-dev` package (`ruby-devel` on Fedora).
 
 You may also need to install a JavaScript engine, e.g. Node.js.
 
 Now you can see the site on http://localhost:4000/ by running
 
-    site$ bundle exec jekyll serve
+    site$ bundle exec jekyll serve --watch
 
-Be aware that some links may go to the public site, so watch the address bar.
+You can leave it running, it will watch for file changes and rebuild.
 
 ## Releases
 
