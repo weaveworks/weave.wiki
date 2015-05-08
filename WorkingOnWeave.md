@@ -44,30 +44,30 @@ If co-operating on a feature branch, try to minimise the possibility of 3-way me
 
 Docs are built automatically in CI (Travis at the time of writing) and published in CDN (Google at the time of writing).
 
-You can configure Jekyll on your development machine (see below), but you can also just push it to a branch in the upstream tree.
+You can configure Jekyll on your development machine (see below), but you can also just push to a branch in the upstream tree.
 
-Markdown pages live in the subdirectory `site/` and CI build and publishes the docs on branch and tag pushes. Potentially you should be able to find docs for every revision that appeared in upstream.
+Markdown pages live in the subdirectory `site/`. CI builds and publishes the docs on branch and tag pushes. Potentially you should be able to find docs for every revision that appeared in upstream.
 
 ### URL scheme
 
-For each commits in any branch on upstream fork a documentation URL would look like:
+For each commits in any branch on an upstream fork a documentation URL would look like:
 
 ```
 http://docs.weave.works/weave/<branch>/<commit>/[index.html]
 ```
 
-There will also be a pointer to latest commit:
+There are also pointers to the latest commit:
 ```
 http://docs.weave.works/weave/<branch>/[index.html]
 ```
 
-For each tag there will be a shorter URL like:
+For each tag there is a shorter URL like:
 ```
 http://docs.weave.works/weave/<tag>/[index.html]
 ```
 
 
-The place to find latest development documentation is:
+The place to find the latest development documentation is:
 [`docs.weave.works/weave/master`](http://docs.weave.works/weave/master/index.html)
 
 ### Looking at doc changes locally
@@ -92,7 +92,7 @@ You can leave it running, it will watch for file changes and rebuild.
 
 ### Updating docs for the latest release
 
-Most user a pointed at the document for `latest_release` tag, which sometimes requires cosmetic changes. The CI script will pick up such changes from a special branch `latest_release_doc_updates`, you just need to commit or cherry-pick and push those changes manually.
+Most user are pointed at the documentation for `latest_release` tag, which sometimes requires cosmetic changes. The CI script will pick up such changes from a special branch `latest_release_doc_updates`, you just need to commit or cherry-pick and push those changes manually.
 
 ## Releases
 
