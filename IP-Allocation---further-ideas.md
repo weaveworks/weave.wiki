@@ -15,14 +15,8 @@ After we get through code review:
   - automatically tombstone any consecutive ring entries, to merge a series of small ranges
   - periodically release any empty ranges you might own
 - Potentially make claim work for ranges you don't own
-- Remove the free list on space
-  - Consider a bit set etc
-  - Perhaps remove any guarantees about it being 'sequential'
-  - Need something that works better for large spaces
-  - The operation to Split() one space into two, to give space to another Peer, is conceptually simple but the implementation is fiddly to maintain the various lists and limits within MutableSpace. Perhaps a different free-list implementation would make this easier?
-- Make a better master election algorithm
-  - It needs to have the same answer on either side of a partition
-  - To lessen the chance of simultaneous election of two leaders at start-up, peers could wait for a bit to see if more peers arrive before running an election. Also, we could look at the command-line parameters supplied to Weave, and wait longer in the case that we have been asked to connect to someone specific.
+- ~~Remove the free list on space~~
+- ~~Make a better master election algorithm~~
 - Multiple Subnets support
   - Currently there is no fall-back range if you don't specify one on the command-line; it would be better to pick from a set of possibilities (checking the range is currently unused before we start using it).
   - How to use IPAM for WeaveDNS? It needs its own special subnet.
