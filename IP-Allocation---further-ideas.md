@@ -13,6 +13,7 @@ This page contains ideas and observations that were originally part of the [desi
 After we get through code review:
 - introduce mechanisms from reducing ring size, to prevent us always reaching maximum entropy
   - automatically tombstone any consecutive ring entries, to merge a series of small ranges
+    - alternatively, just have every node merge consecutive ring entries and discard the second token
   - periodically release any empty ranges you might own
 - Potentially make claim work for ranges you don't own
 - ~~Remove the free list on space~~
