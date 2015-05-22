@@ -50,13 +50,13 @@ Markdown pages live in the subdirectory `site/`. CI builds and publishes the doc
 
 ### URL scheme
 
-For each commits in any branch on an upstream fork a documentation URL would look like:
+For each commit in any branch on an upstream fork a documentation URL would look like:
 
 ```
 http://docs.weave.works/weave/<branch>/<commit>/[index.html]
 ```
 
-There are also pointers to the latest commit:
+There are also redirect to the latest commit:
 ```
 http://docs.weave.works/weave/<branch>/[index.html]
 ```
@@ -66,9 +66,13 @@ For each tag there is a shorter URL like:
 http://docs.weave.works/weave/<tag>/[index.html]
 ```
 
+And for each branch head there is a shorter URL like:
+```
+http://docs.weave.works/weave/master/head/[index.html]
+```
 
 The place to find the latest development documentation is:
-[`docs.weave.works/weave/master`](http://docs.weave.works/weave/master/index.html)
+[`docs.weave.works/weave/master/head`](http://docs.weave.works/weave/master/head/index.html)
 
 ### Looking at doc changes locally
 
