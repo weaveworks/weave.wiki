@@ -96,7 +96,7 @@ You can leave it running, it will watch for file changes and rebuild.
 
 ### Release process
 
-See [here](#Release-Process)
+See [here](Release-Process)
 
 ### Updating docs for the latest release
 
