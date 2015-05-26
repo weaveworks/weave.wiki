@@ -94,6 +94,10 @@ Now you can see the site on `http://localhost:4000/` by running
 
 You can leave it running, it will watch for file changes and rebuild.
 
+### Release process
+
+See [here](#Release-Process)
+
 ### Updating docs for the latest release
 
 Most user are pointed at the documentation for `latest_release` tag, which sometimes requires cosmetic changes. The CI script will pick up such changes from a special branch `latest_release_doc_updates`, you just need to commit or cherry-pick and push those changes manually.
