@@ -1,3 +1,9 @@
+## Prerequisites
+
+* Install the latest versions of `git`, `go`, `github.com/aktau/github-release`
+* Create a github token for github-release
+* Update all dependencies with `make -u`
+
 ## Releases
 
 The script `./bin/release` is used for releasing the weave distributables. This amounts to pushing new images to DockerHub, and creating a GitHub release and uploading the script to it. The release script looks for the most recent tag matching `v*` to see what it should build.
