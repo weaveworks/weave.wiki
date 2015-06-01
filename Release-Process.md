@@ -2,7 +2,7 @@
 
 * Install `github.com/aktau/github-release` (and up-to-date versions of `git`, `go`, etc.)
 * Create a [github token for github-release](https://help.github.com/articles/creating-an-access-token-for-command-line-use/)
-* Update all dependencies with `make -u`
+* Update all dependencies with `make update`
 
 ## Releases
 
