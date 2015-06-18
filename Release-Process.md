@@ -1,5 +1,6 @@
 ## Prerequisites
 
+* Prepare release notes that will go on GitHub
 * Install `github.com/aktau/github-release` (and up-to-date versions of `git`, `go`, etc.)
 * Create a [github token for github-release](https://help.github.com/articles/creating-an-access-token-for-command-line-use/); set and export `$GITHUB_TOKEN` with this value.
 * Update all dependencies with `make update`
@@ -30,6 +31,8 @@ You can now publish the release with
     ./bin/release publish
 
 which will do some sanity checks (like making sure there's not already a release for that version),  push the docker images, and create the GitHub release.
+
+Now go to https://github.com/weaveworks/weave/releases and edit the release to include the release notes you prepared earlier.
 
 ### Trouble
 
