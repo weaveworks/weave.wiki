@@ -12,7 +12,8 @@ The script `./bin/release` is used for releasing the weave distributables. This 
 To prepare a release, you need to
 
  - choose a version number, e.g., `0.7.1` (call it <var>$version</var>)
- - add a changelog entry for the new version, at the top of `CHANGELOG.md`, and commit it
+ - add a changelog entry for the new version, at the top of `CHANGELOG.md`
+ - commit it, e.g. `git commit -m "Add release 0.7.1" CHANGELOG.md"`
  - tag the repo at that point with v<var>$version</var> (e.g., `git tag -a -m "Release 0.7.1" v0.7.1`)
 
 You can now do
