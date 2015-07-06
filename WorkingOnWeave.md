@@ -1,6 +1,9 @@
 ## Outline dev process
 
-Everyone has their own fork, and we use pull requests to keep as clean a history as possible in the main (zettio) repository.
+We use pull requests to keep as clean a history as possible in the main (weaveworks) repository.
+
+Members of the weaveworks GitHub organisation use branches in the main weaveworks repo.
+Others fork the main repo into their own repo.
 
 To set things up, add a remote for the main repo. I call mine 'upstream'.
 
@@ -12,7 +15,7 @@ $ git remote set-url --push upstream NO_PUSH
 The second line above is to prevent accidental pushes -- you can always reinstate the regular URL, for special circumstances, or use the repo URL directly.
 
 In practice this means:
- * work on feature branches in your own fork for all but the simplest most uncontroversial changes
+ * work on feature branches for all but the simplest most uncontroversial changes
  * before you start a feature branch, make sure the branch you're branching from (probably master) is up to date with the main repo; e.g.,
 
 ```bash
@@ -35,6 +38,10 @@ This invariant should hold:
  * you can always fast-forward your master to upstream/master
 
 Finally, please make sure you `gofmt` your code before submission. See [this blog article](http://blog.golang.org/go-fmt-your-code) for information on invoking `gofmt` from your IDE or editor of choice, or as a preventative pre-commit hook.
+
+All PRs are reviewed by at least one member of the weaveworks org.
+
+In weave, PRs are merged by the reviewer, not the author.
 
 #### Co-operating on feature branches
 
