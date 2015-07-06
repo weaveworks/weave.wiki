@@ -8,7 +8,7 @@ Others fork the main repo into their own repo.
 To set things up, add a remote for the main repo. I call mine 'upstream'.
 
 ```bash
-$ git remote add upstream git@github.com:zettio/weave
+$ git remote add upstream git@github.com:weaveworks/weave
 $ git remote set-url --push upstream NO_PUSH
 ```
 
