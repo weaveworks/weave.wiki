@@ -1,8 +1,8 @@
-## Outline dev process
+## Outline Development Process
 
 We use pull requests to keep as clean a history as possible in the main (weaveworks) repository.
 
-Members of the weaveworks GitHub organisation use branches in the main weaveworks repo.
+Members of the eaveworks GitHub organisation use branches in the main weaveworks repo.
 Others fork the main repo into their own repo.
 
 To set things up, add a remote for the main repo. I call mine 'upstream'.
@@ -39,9 +39,14 @@ This invariant should hold:
 
 Finally, please make sure you `gofmt` your code before submission. See [this blog article](http://blog.golang.org/go-fmt-your-code) for information on invoking `gofmt` from your IDE or editor of choice, or as a preventative pre-commit hook.
 
-All PRs are reviewed by at least one member of the weaveworks org.
+#### Code Review
 
-In weave, PRs are merged by the reviewer, not the author.
+* All PRs are reviewed by at least one member of the weaveworks org.
+* To promote a sense of shared code ownership, PRs are merged by the reviewer and not by the author.
+* To request a review from a specific individual:
+    * Invite them by @mention in a PR comment; acceptance is signified by them self assigning the issue. If you are invited in this fashion and are unable to accept, please leave a PR comment to that effect.
+    * Alternatively, *by prior arrangement with the individual only* you may assign the issue directly to them. If they are not able to handle the review promptly, they may reassign it back to you with a comment.
+* Once someone has accepted the review task the issue may be assigned back and forth freely until it is merged.
 
 #### Co-operating on feature branches
 
