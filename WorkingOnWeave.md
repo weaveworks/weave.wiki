@@ -46,7 +46,7 @@ Finally, please make sure you `gofmt` your code before submission. See [this blo
 * To request a review from a specific individual:
     * Invite them by @mention in a PR comment; acceptance is signified by them self assigning the issue. If you are invited in this fashion and are unable to accept, please leave a PR comment to that effect.
     * Alternatively, *by prior arrangement with the individual only* you may assign the issue directly to them. If they are not able to handle the review promptly, they may reassign it back to you with a comment.
-* Once someone has accepted the review task the issue may be assigned back and forth freely until it is merged.
+* Once someone has accepted the review task the issue may be assigned back and forth freely between author and reviewer until it is merged.
 
 #### Co-operating on feature branches
 
