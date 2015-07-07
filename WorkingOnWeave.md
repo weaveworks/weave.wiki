@@ -47,6 +47,20 @@ In weave, PRs are merged by the reviewer, not the author.
 
 If co-operating on a feature branch, try to minimise the possibility of 3-way merges by only pushing when you can fast-forward. In essence, this means a similar workflow to the above: fast-forward onto the remote, do work, fetch and rebase if necessary, push.
 
+Contributors may chose to keep feature branches in the main repository to ease collaboration, or to avail themselves of the CI system. In this case, the following convention is used for branch naming:
+
+    issues/<issue-number>-short-descriptive-text
+
+For example:
+
+    issues/984-register-dns-resolver
+
+> Rationale: `issues` is used as a namespace to group feature branches in the main repo so they may be distinguished from other types of branch; use of the directory separator is transparent to git for this purpose, leaving userspace tools to represent the hierarchy as they see fit
+
+Please remember to remove such branches from the main repo once they are merged - there is a [handy button](https://help.github.com/articles/deleting-unused-branches) on the GitHub UI for this purpose.
+
+
+
 ## Working on docs
 
 Docs are built automatically in CI (Travis at the time of writing) and published in CDN (Google at the time of writing).
