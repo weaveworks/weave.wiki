@@ -52,7 +52,7 @@ Finally, please make sure you `gofmt` your code before submission. See [this blo
 
 If co-operating on a feature branch, try to minimise the possibility of 3-way merges by only pushing when you can fast-forward. In essence, this means a similar workflow to the above: fast-forward onto the remote, do work, fetch and rebase if necessary, push.
 
-Contributors may chose to keep feature branches in the main repository to ease collaboration, or to avail themselves of the CI system. In this case, the following convention is used for branch naming:
+Contributors may choose to keep feature branches in the main repository to ease collaboration, or to avail themselves of the CI system. In this case, the following convention is used for branch naming:
 
     issues/<issue-number>-short-descriptive-text
 
