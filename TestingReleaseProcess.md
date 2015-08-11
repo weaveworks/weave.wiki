@@ -12,7 +12,7 @@ Now you are ready to prepare a release. Pick a version, preferably with the suff
 
 ## Publishing the test release
 
-Follow the normal release process, with just one difference: when pushing the git tags, push them to your own account, e.g. `git push -f git@github.com:$GITHUB_USER/weave v0.8.2-test latest_release`
+Follow the normal release process, with just one difference: when pushing the git tags, *push them to your own account*, e.g. `git push -f git@github.com:$GITHUB_USER/weave v0.8.2-test latest_release`
 
 ## Tidying up
 
