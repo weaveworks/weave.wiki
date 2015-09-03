@@ -1,3 +1,6 @@
+## IMPORTANT PLEASE READ
+The release process on master is different to the 1.0 branch. If you're releasing from master look [here](https://github.com/weaveworks/weave/blob/master/docs/release-process.md), otherwise refer to the remainder of this document.
+
 ## Prerequisites
 
 * Prepare release notes that will go on GitHub
