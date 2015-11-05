@@ -11,3 +11,5 @@ To update dependencies (e.g. Docker), update the template name in `test/gce.sh`:
     : ${TEMPLATE_NAME:=test-template-6}
 
 e.g. change `6` to `7`
+
+The smoke tests use `-add-host` when run on GCE, in order to have the name resolve to the GCE private address inside the weave container.
