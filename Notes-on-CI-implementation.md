@@ -13,3 +13,5 @@ To update dependencies (e.g. Docker), update the template name in `test/gce.sh`:
 e.g. change `6` to `7`
 
 The smoke tests use `-add-host` when run on GCE, in order to have the name resolve to the GCE private address inside the weave container.
+
+There are instructions on running the tests at https://github.com/weaveworks/weave/tree/master/test
