@@ -2,7 +2,7 @@
 
 We use pull requests to keep as clean a history as possible in the main (weaveworks) repository.
 
-Members of the eaveworks GitHub organisation use branches in the main weaveworks repo.
+Members of the Weaveworks GitHub organisation use branches in the main weaveworks repo.
 Others fork the main repo into their own repo.
 
 To set things up, add a remote for the main repo. I call mine 'upstream'.
