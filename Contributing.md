@@ -1,1 +1,1 @@
-This document has [moved](https://github.com/weaveworks/weave/blob/master/CONTRIBUTING.md)
+This document has [moved](https://github.com/weaveworks/weave/blob/master/CONTRIBUTING.md).
