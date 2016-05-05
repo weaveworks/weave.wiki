@@ -75,7 +75,7 @@ Docs are built automatically by Circle CI and published to different locations d
 
 * Pushes/merges to `master` are published at https://dev-weavewww.pantheon.io/docs/net/master/introducing-weave/
 * Pushes/merges to issue branches e.g. `issues/NNNN-short-description` are published at e.g. https://dev-weavewww.pantheon.io/docs/net/NNNN-short-description/introducing-weave/
-* Pushes/merges to release branches e.g. `1.5` are published to the live website a) under the most recent release tag on that branch, e.g. https://www.weave.works/docs/net/1.5.0/introducing-weave/ and b) to the floating 'latest' URL https://www.weave.works/docs/net/latest/introducing-weave/
+* Pushes/merges to release branches e.g. `1.5` are published to the live website under the most recent release tag on that branch, e.g. https://www.weave.works/docs/net/1.5.0/introducing-weave/ and to the floating 'latest' URL https://www.weave.works/docs/net/latest/introducing-weave/
 
 > Note that feature branch docs are only published for branches that follow the `issues/*` naming convention! Consequently a branch named e.g. 'fix-stuff' will not have docs published for preview.
 
