@@ -78,9 +78,9 @@ For each mainline release with tag `vX.Y.0` there will be a release branch forke
 
 Docs are built automatically by Circle CI and published to different locations depending on the nature of the branch:
 
-* Pushes/merges to `master` are published at https://dev-weavewww.pantheon.io/docs/net/master/introducing-weave/
+* Pushes/merges to `master` are published at https://dev-weavewww.pantheonsite.io/docs/net/master/introducing-weave/
 * Pushes/merges to release branches e.g. `1.5` are published to the live website under the most recent release tag on that branch, e.g. https://www.weave.works/docs/net/1.5.0/introducing-weave/ and to the floating 'latest' URL https://www.weave.works/docs/net/latest/introducing-weave/
-* Pushes/merges to other branches e.g. `issues/NNNN-short-description` are published at e.g. https://dev-weavewww.pantheon.io/docs/net/issues/NNNN-short-description/introducing-weave/
+* Pushes/merges to other branches e.g. `issues/NNNN-short-description` are published at e.g. https://dev-weavewww.pantheonsite.io/docs/net/issues/NNNN-short-description/introducing-weave/
 
 ### Looking at doc changes locally
 
