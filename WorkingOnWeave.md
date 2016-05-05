@@ -68,57 +68,19 @@ Please remember to remove such branches from the main repo once they are merged 
 
 ## Working on docs
 
-Docs are built automatically in CI (Travis at the time of writing) and published in CDN (Google at the time of writing).
+[Wordepress](https://github.com/weaveworks/wordepress) is used to publish docs to our dev and live Wordpress instances via the CI system. Content (in markdown) lives in the repository under `site/` and adheres to the [Wordepress format](https://github.com/weaveworks/wordepress#repo-format).
 
-You can configure Jekyll on your development machine (see below), but you can also just push to a branch in the upstream tree.
+Docs are built automatically by Circle CI and published to different locations depending on the nature of the branch:
 
-Markdown pages live in the subdirectory `site/`. CI builds and publishes the docs on branch and tag pushes. Potentially you should be able to find docs for every revision that appeared in upstream.
+* Pushes/merges to `master` are published at https://dev-weavewww.pantheon.io/docs/net/master/introducing-weave/
+* Pushes/merges to issue branches e.g. `issues/NNNN-short-description` are published at e.g. https://dev-weavewww.pantheon.io/docs/net/NNNN-short-description/introducing-weave/
+* Pushes/merges to release branches e.g. `1.5` are published to the live website a) under the most recent release tag on that branch, e.g. https://www.weave.works/docs/net/1.5.0/introducing-weave/ and b) to the floating 'latest' URL https://www.weave.works/docs/net/latest/introducing-weave/
 
-### URL scheme
-
-For each commit in any branch on an upstream fork a documentation URL would look like:
-
-```
-http://docs.weave.works/weave/<branch>/<commit>/[index.html]
-```
-
-There are also redirect to the latest commit:
-```
-http://docs.weave.works/weave/<branch>/[index.html]
-```
-
-For each tag there is a shorter URL like:
-```
-http://docs.weave.works/weave/<tag>/[index.html]
-```
-
-And for each branch head there is a shorter URL like:
-```
-http://docs.weave.works/weave/master/head/[index.html]
-```
-
-The place to find the latest development documentation is:
-[`docs.weave.works/weave/master/head`](http://docs.weave.works/weave/master/head/index.html)
+> Note that feature branch docs are only published for branches that follow the `issues/*` naming convention! Consequently a branch named e.g. 'fix-stuff' will not have docs published for preview.
 
 ### Looking at doc changes locally
 
-Install Jekyll as described here (use the "bundle method"):
-https://help.github.com/articles/using-jekyll-with-pages/#installing-jekyll
-
-This amounts to:
-
-    site$ gem install bundler
-    site$ bundle install
-
-It may fail on compiling `redcarpet`; if so, you probably need the `ruby-dev` package (`ruby-devel` on Fedora).
-
-You may also need to install a JavaScript engine, e.g. Node.js.
-
-Now you can see the site on `http://localhost:4000/` by running
-
-    site$ bundle exec jekyll serve --watch
-
-You can leave it running, it will watch for file changes and rebuild.
+If you wish to preview doc changes before pushing them to the main repo, you will need to install a local WordPress instance and [configure it for Wordepress](https://github.com/weaveworks/wordepress#configure-wordpress); Weaveworks employees may use the private [wordpress.loca](https://github.com/weaveworks/wordpress.local) repository to get a faithful local clone of the production website.
 
 ### Release process
 
@@ -126,4 +88,4 @@ See [here](Release-Process)
 
 ### Updating docs for the latest release
 
-Most user are pointed at the documentation for `latest_release` tag, which sometimes requires cosmetic changes. The CI script will pick up such changes from a special branch `latest_release_doc_updates`, you just need to commit or cherry-pick and push those changes manually.
+Any doc changes which are merged to the latest release branch are automatically published to the live site. If the branch you're merging in follows the `issues/*` convention, you will be able to preview the results prior to merge as described above.
