@@ -65,7 +65,12 @@ For example:
 
 Please remember to remove such branches from the main repo once they are merged - there is a [handy button](https://help.github.com/articles/deleting-unused-branches) on the GitHub UI for this purpose.
 
+## Working on release branches
 
+For each mainline release with tag vX.Y.0 there will be a release branch forked from the tag named X.Y that is used for bug fixes and updates to release documentation. 
+
+* When you merge a PR into a release branch, you are responsible for manually merging from the release branch into `master`
+* GitHub does not automatically close issues that are only mentioned as fixed/closed in the PR comments when the target branch isn't master - even when you manually merge it to master afterwards. The recommended procedure is to duplicate the fixes/closed notation _in your comment on the initial merge to the release branch_ - GitHub will do the right thing when this merge commit is subsequently merged into master.
 
 ## Working on docs
 
