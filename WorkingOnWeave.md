@@ -25,6 +25,12 @@ $ git merge --ff-only upstream/master
 $ git checkout -b issuenum_feature_branch
 ```
 
+ * If `git status` lists modified files under `weave/vendor`, then run: 
+
+```bash
+$ git submodule update
+```
+
  * before you submit a PR, make sure it's likely to merge cleanly, ideally as a fast-forward, to the main repo. This may involve a rebase; e.g.,
 
 ```bash
