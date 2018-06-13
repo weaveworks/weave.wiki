@@ -1,6 +1,6 @@
 # Weave, the Docker network
 
-Please note the primary documentation for Weave products is found [here](http://docs.weave.works/).
+Please note the primary documentation for Weave products is found [here](https://www.weave.works/docs/net/latest/overview/).
 Having documentation in the main repo makes it easier to discuss and accept updates via PR.  
 
 #### Coverage and discussion
