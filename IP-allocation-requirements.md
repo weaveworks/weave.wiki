@@ -1,4 +1,4 @@
-####Functional requirements
+#### Functional requirements
 
 From the user's POV, the key requirement is the ability to join containers to a multi-host group without having to specify an IP address (and hence w/o having to think of an IP address, making sure it's unique, etc.).
 
